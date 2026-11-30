@@ -10,7 +10,7 @@
 
 @if (habits; as habits) {
 @if (habits.length > 0) {
-<p class="hint">Drag a row (or use the arrows) to change the order of your habits.</p>
+<p class="hint">Drag a row to change the order of your habits.</p>
 <table class="habit-list-table">
   <thead>
     <tr>
@@ -22,7 +22,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (habit of habits; track habit.id; let i = $index; let first = $first; let last = $last) {
+    @for (habit of habits; track habit.id; let i = $index) {
     <tr
       draggable="true"
       [class.dragging]="dragIndex === i"
@@ -33,10 +33,6 @@
       (dragend)="onDragEnd()">
       <td class="handle-cell">
         <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
-        <span class="order-buttons">
-          <button type="button" class="order-btn" (click)="moveUp(i)" [disabled]="first" aria-label="Move up">▲</button>
-          <button type="button" class="order-btn" (click)="moveDown(i)" [disabled]="last" aria-label="Move down">▼</button>
-        </span>
       </td>
       <td class="name-cell">{{habit.name}}</td>
       <td class="muted">{{habit.shortName || '—'}}</td>

@@ -54,32 +54,6 @@
 .drag-handle {
     font-size: 16px;
     letter-spacing: -2px;
-    margin-right: 6px;
-}
-
-.order-buttons {
-    display: inline-flex;
-    flex-direction: column;
-    vertical-align: middle;
-}
-
-.order-btn {
-    border: none;
-    background: transparent;
-    color: #64748b;
-    font-size: 9px;
-    line-height: 1;
-    padding: 2px 4px;
-    cursor: pointer;
-}
-
-.order-btn:hover:not(:disabled) {
-    color: #1e293b;
-}
-
-.order-btn:disabled {
-    opacity: 0.25;
-    cursor: default;
 }
 
 .habit-list-table {
@@ -176,11 +150,8 @@
         border: none;
         padding: 0;
     }
-    .name-cell { flex: 1 1 auto; }
-    .handle-cell { flex: 0 0 auto; }
-    .handle-cell .drag-handle { display: none; } /* no HTML5 DnD on touch; arrows only */
-    .handle-cell .order-buttons { flex-direction: row; gap: 8px; }
-    .order-btn { font-size: 14px; padding: 6px 8px; }
+    .name-cell { flex: 1 1 100%; }
+    .handle-cell { display: none; } /* no HTML5 drag & drop on touch devices */
     .actions-cell {
         flex: 1 1 100%;
         text-align: left;

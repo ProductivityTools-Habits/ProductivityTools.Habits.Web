@@ -81,20 +81,6 @@ export class HabitList implements OnDestroy {
     this.overIndex = null;
   }
 
-  // ---- Keyboard / touch friendly fallback ----
-
-  moveUp(index: number): void {
-    if (index > 0) {
-      this.move(index, index - 1);
-    }
-  }
-
-  moveDown(index: number): void {
-    if (this.habits && index < this.habits.length - 1) {
-      this.move(index, index + 1);
-    }
-  }
-
   /** Moves the habit at `from` to position `to`, updates the view and persists the order. */
   private move(from: number, to: number): void {
     if (!this.habits) {
