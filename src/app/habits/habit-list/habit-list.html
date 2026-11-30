@@ -1,13 +1,20 @@
 <div class="list-header">
   <h2>Habits</h2>
-  <a class="action-btn primary-btn" routerLink="/habit-edit">+ Add habit</a>
+  <div class="header-right">
+    @if (saving) {
+    <span class="saving-hint">Saving order…</span>
+    }
+    <a class="action-btn primary-btn" routerLink="/habit-edit">+ Add habit</a>
+  </div>
 </div>
 
-@if (habits$ | async; as habits) {
+@if (habits; as habits) {
 @if (habits.length > 0) {
+<p class="hint">Drag a row (or use the arrows) to change the order of your habits.</p>
 <table class="habit-list-table">
   <thead>
     <tr>
+      <th class="handle-col"></th>
       <th>Name</th>
       <th>Short name</th>
       <th>Since</th>
@@ -15,8 +22,22 @@
     </tr>
   </thead>
   <tbody>
-    @for (habit of habits; track habit.id) {
-    <tr>
+    @for (habit of habits; track habit.id; let i = $index; let first = $first; let last = $last) {
+    <tr
+      draggable="true"
+      [class.dragging]="dragIndex === i"
+      [class.drag-over]="overIndex === i && dragIndex !== i"
+      (dragstart)="onDragStart($event, i)"
+      (dragover)="onDragOver($event, i)"
+      (drop)="onDrop($event, i)"
+      (dragend)="onDragEnd()">
+      <td class="handle-cell">
+        <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
+        <span class="order-buttons">
+          <button type="button" class="order-btn" (click)="moveUp(i)" [disabled]="first" aria-label="Move up">▲</button>
+          <button type="button" class="order-btn" (click)="moveDown(i)" [disabled]="last" aria-label="Move down">▼</button>
+        </span>
+      </td>
       <td class="name-cell">{{habit.name}}</td>
       <td class="muted">{{habit.shortName || '—'}}</td>
       <td class="muted">{{habit.createdAt ? (habit.createdAt | date:'yyyy.MM.dd') : '—'}}</td>

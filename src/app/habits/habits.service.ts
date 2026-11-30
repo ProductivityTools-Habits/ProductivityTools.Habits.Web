@@ -2,9 +2,8 @@ import { Injectable } from '@angular/core';
 import { Habit } from './../models/habit'
 
 import { Apollo, QueryRef } from 'apollo-angular';
-import { GET_HABITS, GET_HABIT, SAVE_HABIT, DELETE_HABIT } from '../graphql/graphql.queries';
+import { GET_HABITS, GET_HABIT, SAVE_HABIT, DELETE_HABIT, REORDER_HABITS } from '../graphql/graphql.queries';
 import { Observable, map } from 'rxjs';
-import { debug } from 'node:console';
 
 @Injectable({
   providedIn: 'root'
@@ -52,6 +51,15 @@ export class HabitsService {
     return this.apollo.mutate({
       mutation: DELETE_HABIT,
       variables: { id: habitId },
+      refetchQueries: [{ query: GET_HABITS }]
+    });
+  }
+
+  /** Persists a new top-to-bottom order of habits (list of habit ids). */
+  reorderHabits(ids: number[]): Observable<any> {
+    return this.apollo.mutate({
+      mutation: REORDER_HABITS,
+      variables: { ids },
       refetchQueries: [{ query: GET_HABITS }]
     });
   }

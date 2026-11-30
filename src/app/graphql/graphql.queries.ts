@@ -7,6 +7,7 @@ query getHabit($id: Int!) {
     name
     shortName
     createdAt
+    sortOrder
   }
 }`
 
@@ -17,6 +18,7 @@ query {
     name
     shortName
     createdAt
+    sortOrder
   }
 }
 `
@@ -29,6 +31,11 @@ mutation SaveHabit($habit: HabitInput!) {
 const DELETE_HABIT = gql`
 mutation deleteHabit($id:Int!){
   deleteHabit(id:$id)
+}`
+
+const REORDER_HABITS = gql`
+mutation reorderHabits($ids: [Int!]!){
+  reorderHabits(ids:$ids)
 }`
 
 const GET_EXECUTIONS = gql`
@@ -110,7 +117,7 @@ const DELETE_TODO = gql`
 `
 
 export {
-  GET_HABITS, GET_HABIT, SAVE_HABIT, DELETE_HABIT,
+  GET_HABITS, GET_HABIT, SAVE_HABIT, DELETE_HABIT, REORDER_HABITS,
   GET_EXECUTIONS, COMPLETE_EXECUTION, SKIP_EXECUTION, RESET_EXECUTION, FAIL_EXECUTION,
   GET_DAY_STATUSES, SKIP_DAY, FAIL_DAY, RESET_DAY,
   ADD_TODO, DELETE_TODO
