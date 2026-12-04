@@ -284,3 +284,7 @@ td {
     opacity: 0.5;
     cursor: not-allowed;
 }
+.empty-state {
+    color: #64748b;
+    padding: 24px 0;
+}
