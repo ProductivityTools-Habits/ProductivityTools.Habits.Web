@@ -1,8 +1,5 @@
-/* General body styling (optional, but good for consistency) */
-body {
-    font-family: sans-serif;
-    margin: 20px;
-}
+/* Fonts and page margin live in src/styles.css (global) — component styles are scoped,
+   so a `body` selector here would never match. */
 
 /* App Header */
 .app-header {

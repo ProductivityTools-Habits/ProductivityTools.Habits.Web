@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles (not scoped to a component, unlike app.css) */
+
+:root {
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+    color: #1e293b;
+    margin: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls don't inherit fonts by default — make them match the page */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-family: inherit;
+    color: #1e293b;
+}
