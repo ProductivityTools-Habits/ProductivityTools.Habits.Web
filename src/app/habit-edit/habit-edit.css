@@ -1,16 +1,44 @@
+/* Centered page: card sits in the middle with breathing room below the menu */
+.habit-form-page {
+    max-width: 520px;
+    margin: 32px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.back-link {
+    align-self: flex-start;
+    font-size: 13px;
+    color: #64748b;
+    text-decoration: none;
+}
+.back-link:hover { color: #1d4ed8; text-decoration: underline; }
+
 .habit-form-card {
-    max-width: 480px;
-    padding: 20px 24px;
+    padding: 24px 28px 20px;
     border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border-radius: 12px;
     background: #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
 }
 
 .habit-form-card h2 {
-    margin: 0 0 16px 0;
+    margin: 0 0 4px 0;
     font-size: 20px;
     color: #1e293b;
+}
+
+.card-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
 }
 
 form {
@@ -104,6 +132,9 @@ input.ng-invalid.ng-touched {
 }
 
 @media (max-width: 600px) {
+    .habit-form-page {
+        margin-top: 12px;
+    }
     .habit-form-card {
         padding: 16px;
     }

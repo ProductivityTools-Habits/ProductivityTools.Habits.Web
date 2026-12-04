@@ -1,5 +1,13 @@
-<div class="habit-form-card">
-  <h2>{{ isEdit ? 'Edit habit' : 'Add habit' }}</h2>
+<div class="habit-form-page">
+  <a class="back-link" routerLink="/habits">← Back to habits</a>
+
+  <div class="habit-form-card">
+    <div class="card-header">
+      <h2>{{ isEdit ? 'Edit habit' : 'Add habit' }}</h2>
+      <p class="card-subtitle">
+        {{ isEdit ? 'Update the name shown in your daily list.' : 'Give your new habit a name you will recognise at a glance.' }}
+      </p>
+    </div>
 
   <form (ngSubmit)="onSave()" #form="ngForm" novalidate>
     <div class="form-field">
@@ -28,4 +36,5 @@
       </button>
     </div>
   </form>
+</div>
 </div>
