@@ -21,9 +21,7 @@ export class ExecutionList implements OnInit, OnDestroy {
   executionView: any[] = []
   private subscription: Subscription = new Subscription();
   private routeSubscription: Subscription = new Subscription();
-  isNgModelChecked: boolean = false;
   date: string;
-  showAdvancedPanel: boolean = false;
 
   /** Status of the whole selected day (Skipped/Failed), if any. */
   dayStatus: DayStatus | null = null;
