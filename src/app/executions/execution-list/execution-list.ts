@@ -169,6 +169,11 @@ export class ExecutionList implements OnInit, OnDestroy {
     console.log("Date:", this.date)
   }
 
+  /** True when the selected day is today. */
+  get isToday(): boolean {
+    return this.date === this.formatDateToYYYYMMDD(new Date());
+  }
+
   /** Current date formatted for display as yyyy.MM.dd */
   get displayDate(): string {
     return this.date.replace(/-/g, '.');

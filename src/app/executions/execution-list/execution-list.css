@@ -87,6 +87,32 @@ td {
     text-align: center;
 }
 
+/* Selected day is today: blue ring + badge inside the field */
+.date-field.is-today .date-input {
+    border-color: #3b82f6;
+    box-shadow: inset 0 0 0 1px #3b82f6;
+    font-weight: 600;
+    color: #1d4ed8;
+}
+.date-field.is-today .picker-btn {
+    border-color: #3b82f6;
+}
+.today-badge {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    background-color: #3b82f6;
+    border-radius: 4px;
+    padding: 2px 6px;
+    pointer-events: none;
+}
+
 .picker-btn {
     padding: 8px 10px;
     font-size: 14px;
@@ -124,6 +150,12 @@ td {
     color: black;
 }
 .today-btn:hover { background-color: #60a5fa; }
+.today-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+}
+.today-btn:disabled:hover { background-color: #93c5fd; }
 
 .complete-btn {
     background-color: #bfdbfe; /* Lighter blue */

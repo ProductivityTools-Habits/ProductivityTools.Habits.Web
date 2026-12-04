@@ -1,14 +1,17 @@
 <div class="date-controls">
   <input class="nav-btn" type="button" value="<<" (click)="previousDate()" />
-  <div class="date-field">
+  <div class="date-field" [class.is-today]="isToday">
     <input #dateText class="date-input" type="text" placeholder="yyyy.MM.dd" maxlength="10" [value]="displayDate"
       (change)="onDisplayDateChange(dateText)" />
     <input #datePicker class="date-picker-hidden" type="date" [value]="date" (change)="onPickerChange($any($event.target).value)"
       tabindex="-1" aria-hidden="true" />
+    @if (isToday) {
+    <span class="today-badge">Today</span>
+    }
     <button type="button" class="picker-btn" title="Choose date" (click)="openPicker(datePicker)">📅</button>
   </div>
   <input class="nav-btn" type="button" value=">>" (click)="nextDate()" />
-  <input class="action-btn today-btn" type="button" value="Today" (click)="today()" />
+  <input class="action-btn today-btn" type="button" value="Today" (click)="today()" [disabled]="isToday" />
 </div>
 
 <div class="day-controls">
@@ -25,8 +28,6 @@
   <input class="action-btn reset-btn day-status-reset" type="button" value="Reset day" (click)="onResetDay()" />
 </div>
 }
-
-<p>date:{{displayDate}}</p>
 
 @if (showSkipDayDialog) {
 <div class="modal-backdrop" (click)="cancelSkipDay()">
