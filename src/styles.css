@@ -63,6 +63,13 @@ a {
     gap: 20px;
 }
 
+/* Routed page components are the container's children; stack their cards with the same gap */
+.pt-container > :not(router-outlet) {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .pt-card {
     background: #ffffff;
     border: 1px solid var(--pt-border);
@@ -161,9 +168,12 @@ a {
 .pt-muted { color: var(--pt-text-muted); }
 
 @media (max-width: 520px) {
+    .pt-container,
+    .pt-container > :not(router-outlet) {
+        gap: 14px;
+    }
     .pt-container {
         padding: 16px 14px 32px;
-        gap: 14px;
     }
     .pt-card {
         padding: 14px 14px;
