@@ -1,7 +1,7 @@
-/* Centered page: card sits in the middle with breathing room below the menu */
+/* Left-aligned, flush with the rest of the page */
 .habit-form-page {
     max-width: 520px;
-    margin: 32px auto 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -132,9 +132,6 @@ input.ng-invalid.ng-touched {
 }
 
 @media (max-width: 600px) {
-    .habit-form-page {
-        margin-top: 12px;
-    }
     .habit-form-card {
         padding: 16px;
     }
