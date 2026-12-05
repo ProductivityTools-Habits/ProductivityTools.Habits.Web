@@ -1,16 +1,19 @@
-<div class="list-header">
-  <h2>Habits</h2>
+<section class="pt-card">
+<div class="pt-card-header">
+  <div>
+    <h2 class="pt-card-title">Habits</h2>
+    <p class="pt-card-subtitle">Drag a row to change the order of your habits.</p>
+  </div>
   <div class="header-right">
     @if (saving) {
     <span class="saving-hint">Saving order…</span>
     }
-    <a class="action-btn primary-btn" routerLink="/habit-edit">+ Add habit</a>
+    <a class="pt-btn pt-btn-contained" routerLink="/habit-edit">+ Add habit</a>
   </div>
 </div>
 
 @if (habits; as habits) {
 @if (habits.length > 0) {
-<p class="hint">Drag a row to change the order of your habits.</p>
 <table class="habit-list-table">
   <thead>
     <tr>
@@ -38,8 +41,8 @@
       <td class="muted">{{habit.shortName || '—'}}</td>
       <td class="muted">{{habit.createdAt ? (habit.createdAt | date:'yyyy.MM.dd') : '—'}}</td>
       <td class="actions-cell">
-        <a class="action-btn" [routerLink]="['/habit-edit', habit.id]">Edit</a>
-        <button type="button" class="action-btn danger-btn" (click)="onDelete(habit)">Delete</button>
+        <a class="pt-btn pt-btn-outlined" [routerLink]="['/habit-edit', habit.id]">Edit</a>
+        <button type="button" class="pt-btn pt-btn-outlined pt-btn-danger" (click)="onDelete(habit)">Delete</button>
       </td>
     </tr>
     }
@@ -51,3 +54,4 @@
 } @else {
 <p class="empty-state">Loading habits…</p>
 }
+</section>

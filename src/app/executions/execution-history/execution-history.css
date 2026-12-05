@@ -1,3 +1,55 @@
+.table-scroll {
+    overflow-x: auto;
+}
+
+.history-table {
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 4px 6px;
+    text-align: center;
+}
+
+.history-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.history-table tbody tr {
+    border-top: 1px solid #f0f2f5;
+}
+.history-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.history-table a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 500;
+}
+.history-table a:hover {
+    text-decoration: underline;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 12px;
+    color: #6b778c;
+}
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.legend .status-indicator {
+    width: 12px;
+    height: 12px;
+}
+
 th.vertical-header {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
@@ -18,18 +70,18 @@ th.vertical-header {
 }
 
 .status-Completed {
-    background-color: green;
-    border-color: green;
+    background-color: #2e7d32;
+    border-color: #2e7d32;
 }
 
 .status-Failed {
-    background-color: red;
-    border-color: red;
+    background-color: #d32f2f;
+    border-color: #d32f2f;
 }
 
 .status-Skipped {
-    background-color: blue;
-    border-color: blue;
+    background-color: #1976d2;
+    border-color: #1976d2;
 }
 
 /* Habit did not exist yet on that day: filled light-gray dot */

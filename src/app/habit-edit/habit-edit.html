@@ -1,10 +1,10 @@
 <div class="habit-form-page">
   <a class="back-link" routerLink="/habits">← Back to habits</a>
 
-  <div class="habit-form-card">
+  <div class="habit-form-card pt-card">
     <div class="card-header">
-      <h2>{{ isEdit ? 'Edit habit' : 'Add habit' }}</h2>
-      <p class="card-subtitle">
+      <h2 class="pt-card-title">{{ isEdit ? 'Edit habit' : 'Add habit' }}</h2>
+      <p class="pt-card-subtitle">
         {{ isEdit ? 'Update the name shown in your daily list.' : 'Give your new habit a name you will recognise at a glance.' }}
       </p>
     </div>
@@ -12,7 +12,7 @@
   <form (ngSubmit)="onSave()" #form="ngForm" novalidate>
     <div class="form-field">
       <label for="habitName">Name</label>
-      <input id="habitName" name="name" type="text" [(ngModel)]="habit.name" required maxlength="255"
+      <input id="habitName" class="pt-input" name="name" type="text" [(ngModel)]="habit.name" required maxlength="255"
         placeholder="e.g. Morning stretching" autocomplete="off" #nameCtrl="ngModel" />
       @if (nameCtrl.invalid && (nameCtrl.touched || form.submitted)) {
       <span class="field-error">Name is required</span>
@@ -21,7 +21,7 @@
 
     <div class="form-field">
       <label for="habitShortName">Short name <span class="hint">(shown in lists &amp; history)</span></label>
-      <input id="habitShortName" name="shortName" type="text" [(ngModel)]="habit.shortName" maxlength="255"
+      <input id="habitShortName" class="pt-input" name="shortName" type="text" [(ngModel)]="habit.shortName" maxlength="255"
         placeholder="e.g. Stretch" autocomplete="off" />
     </div>
 
@@ -30,8 +30,8 @@
     }
 
     <div class="form-actions">
-      <button type="button" class="action-btn" (click)="onCancel()" [disabled]="isSaving">Cancel</button>
-      <button type="submit" class="action-btn primary-btn" [disabled]="form.invalid || isSaving">
+      <button type="button" class="pt-btn pt-btn-outlined pt-btn-neutral" (click)="onCancel()" [disabled]="isSaving">Cancel</button>
+      <button type="submit" class="pt-btn pt-btn-contained" [disabled]="form.invalid || isSaving">
         {{ isSaving ? 'Saving…' : 'Save' }}
       </button>
     </div>

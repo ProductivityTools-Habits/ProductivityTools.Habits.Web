@@ -1,3 +1,15 @@
+<section class="pt-card">
+  <div class="pt-card-header">
+    <div>
+      <h2 class="pt-card-title">Daily execution</h2>
+      <p class="pt-card-subtitle">Pick a day and mark each habit.</p>
+    </div>
+    <div class="day-controls">
+      <input class="action-btn skip-btn" type="button" value="Skip day" (click)="openSkipDayDialog()" />
+      <input class="action-btn failed-btn" type="button" value="Fail day" (click)="onFailDay()" />
+    </div>
+  </div>
+
 <div class="date-controls">
   <input class="nav-btn" type="button" value="<<" (click)="previousDate()" />
   <div class="date-field" [class.is-today]="isToday">
@@ -14,11 +26,6 @@
   <input class="action-btn today-btn" type="button" value="Today" (click)="today()" [disabled]="isToday" />
 </div>
 
-<div class="day-controls">
-  <input class="action-btn skip-btn" type="button" value="Skip day" (click)="openSkipDayDialog()" />
-  <input class="action-btn failed-btn" type="button" value="Fail day" (click)="onFailDay()" />
-</div>
-
 @if (dayStatus) {
 <div class="day-status-banner {{dayStatus.status}}">
   <span class="day-status-label">Day {{dayStatus.status}}</span>
@@ -28,6 +35,7 @@
   <input class="action-btn reset-btn day-status-reset" type="button" value="Reset day" (click)="onResetDay()" />
 </div>
 }
+</section>
 
 @if (showSkipDayDialog) {
 <div class="modal-backdrop" (click)="cancelSkipDay()">
@@ -45,8 +53,9 @@
 </div>
 }
 
+<section class="pt-card">
 @if (executionView && executionView.length>0) {
-<table>
+<table class="exec-table">
 
 
   @for (item of executionView; track item.id){
@@ -76,13 +85,11 @@
           (click)="onReset(item.id)" />
         }
       </div>
-
-
-
-
+    </td>
   </tr>
   }
 </table>
 } @else {
 <p class="empty-state">No habits to show for this day.</p>
 }
+</section>

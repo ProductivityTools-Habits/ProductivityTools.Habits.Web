@@ -1,90 +1,86 @@
-/* Fonts and page margin live in src/styles.css (global) — component styles are scoped,
-   so a `body` selector here would never match. */
-
-/* App Header */
-.app-header {
+/* Topbar — mirrors Journal.Web .home-topbar / .home-brand */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 24px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f1f1f1;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
-.app-header h1 {
-    margin: 0;
-    font-size: 24px;
-    color: #333;
-}
-
-.user-info {
+.topbar-left,
+.topbar-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #1976d2;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.4px;
+    margin-right: 8px;
+}
+
+.brand-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: #1976d2;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link {
+    color: #555555;
+    font-weight: 500;
+}
+.nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: #1f2937;
+}
+.nav-link.active {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    font-weight: 600;
 }
 
 .user-email {
-    color: #666;
-    font-size: 14px;
-}
-
-.logout-btn {
-    padding: 8px 16px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.3s ease;
-}
-
-.logout-btn:hover {
-    background-color: #c82333;
-}
-
-/* Menu container */
-.menu {
-    list-style-type: none;
-    /* Removes default bullet points */
-    margin: 0;
-    padding: 0;
+    color: #6b778c;
+    font-size: 12px;
+    max-width: 220px;
     overflow: hidden;
-    /* Contains the floated list items */
-    background-color: #f1f1f1;
-    /* Optional: background color for the menu */
-    margin-bottom: 10px;
-    /* Space below the menu */
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* Menu items */
-.menu-item {
-    float: left;
-    /* Makes list items align horizontally */
-}
-
-/* Links within menu items (optional, but good for styling) */
-.menu-item a {
-    display: block;
-    /* Makes the entire area clickable */
-    color: black;
-    text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
-    /* Removes underline from links */
-    border-bottom: 3px solid transparent;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.menu-item a:hover {
-    background-color: #ddd;
-    /* Optional: hover effect */
-}
-
-/* Current page: bold + blue underline + light background */
-.menu-item a.active {
-    font-weight: 600;
-    color: #1d4ed8;
-    background-color: #e0f2fe;
-    border-bottom-color: #3b82f6;
+@media (max-width: 640px) {
+    .topbar {
+        padding: 10px 14px;
+    }
+    .user-email {
+        display: none;
+    }
 }

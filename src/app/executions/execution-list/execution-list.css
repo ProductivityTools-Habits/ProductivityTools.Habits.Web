@@ -12,19 +12,31 @@ span.Failed {
 }
 
 /* Table styling */
-table {
+.exec-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
 }
 
-tr {
-    border-bottom: 1px solid #eaeaea;
+.exec-table tr {
+    border-bottom: 1px solid #f0f2f5;
+}
+.exec-table tr:last-child {
+    border-bottom: none;
 }
 
-td {
-    padding: 12px 8px;
+.exec-table td {
+    padding: 10px 8px;
     vertical-align: middle;
+}
+.exec-table td:first-child {
+    padding-left: 0;
+}
+.exec-table td:last-child {
+    padding-right: 0;
+    text-align: right;
+}
+.exec-table .action-buttons-group {
+    justify-content: flex-end;
 }
 
 /* Date Controls wrapper */
@@ -32,7 +44,7 @@ td {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 15px;
+    margin-bottom: 0;
     width: 100%;
     max-width: 500px;
 }
@@ -215,17 +227,21 @@ td {
         font-size: 15px;
     }
 
-    tr {
+    .exec-table tr {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         padding: 10px 0;
     }
 
-    td {
+    .exec-table td {
         display: block;
         width: 100%;
         padding: 4px 0;
+        text-align: left;
+    }
+    .exec-table .action-buttons-group {
+        justify-content: flex-start;
     }
 
     .action-buttons-group {
@@ -246,7 +262,6 @@ td {
 .day-controls {
     display: flex;
     gap: 8px;
-    margin-bottom: 12px;
 }
 
 .day-status-banner {
@@ -256,7 +271,7 @@ td {
     padding: 10px 14px;
     border-radius: 6px;
     border: 1px solid #e2e8f0;
-    margin-bottom: 12px;
+    margin-top: 12px;
     max-width: 500px;
 }
 .day-status-banner.Skipped {

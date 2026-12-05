@@ -13,14 +13,10 @@
     color: #64748b;
     text-decoration: none;
 }
-.back-link:hover { color: #1d4ed8; text-decoration: underline; }
+.back-link:hover { color: #1976d2; text-decoration: underline; }
 
 .habit-form-card {
-    padding: 24px 28px 20px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    padding: 20px 24px;
 }
 
 .card-header {
@@ -30,15 +26,7 @@
 }
 
 .habit-form-card h2 {
-    margin: 0 0 4px 0;
-    font-size: 20px;
-    color: #1e293b;
-}
-
-.card-subtitle {
-    margin: 0;
-    font-size: 13px;
-    color: #64748b;
+    font-size: 1.05rem;
 }
 
 form {
@@ -62,21 +50,6 @@ label {
 .hint {
     font-weight: 400;
     color: #94a3b8;
-}
-
-input[type="text"] {
-    padding: 9px 12px;
-    font-size: 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    color: #334155;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-input[type="text"]:focus {
-    outline: none;
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
 }
 
 input.ng-invalid.ng-touched {
@@ -104,32 +77,6 @@ input.ng-invalid.ng-touched {
     margin-top: 4px;
 }
 
-/* Buttons — same look as the execution screen */
-.action-btn {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    background-color: #f1f5f9;
-    color: black;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-.action-btn:hover { background-color: #e2e8f0; }
-.action-btn:active { transform: scale(0.96); }
-
-.primary-btn {
-    background-color: #93c5fd;
-}
-.primary-btn:hover { background-color: #60a5fa; }
-
-.action-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-}
 
 @media (max-width: 600px) {
     .habit-form-card {
@@ -138,7 +85,7 @@ input.ng-invalid.ng-touched {
     .form-actions {
         flex-direction: column-reverse;
     }
-    .form-actions .action-btn {
+    .form-actions .pt-btn {
         width: 100%;
     }
 }
