@@ -9,7 +9,7 @@ import { HttpLink } from 'apollo-angular/http';
 import { InMemoryCache } from '@apollo/client/core';
 import { setContext } from '@apollo/client/link/context';
 import { AuthService } from './auth/auth.service';
-import { environment } from '../environments/environment';
+import { getCurrentApiEnvironment, graphqlUriOf } from './config/api-environments';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,9 +38,10 @@ export const appConfig: ApplicationConfig = {
         return { headers };
       });
 
-      // Backend address comes from src/environments/* (switched via angular.json fileReplacements)
+      // Backend address: environment picked in the top bar (stored in localStorage),
+      // defaulting to src/environments/* (switched via angular.json fileReplacements).
       const http = httpLink.create({
-        uri: environment.graphqlUri
+        uri: graphqlUriOf(getCurrentApiEnvironment())
       });
 
       return {
