@@ -17,6 +17,9 @@
   @if (authService.isAuthenticated()) {
   <div class="topbar-right">
     <a class="pt-btn pt-btn-contained" routerLink="/habit-edit">+ Add habit</a>
+    @if (serverInfo.serverName$ | async; as serverName) {
+    <span class="server-chip" title="API server behind {{ apiHost }}">{{ serverName }}</span>
+    }
     <span class="user-email" [title]="authService.currentUser()?.email ?? ''">{{ authService.currentUser()?.email }}</span>
     <button class="pt-btn pt-btn-outlined pt-btn-neutral" (click)="logout()">Logout</button>
   </div>
