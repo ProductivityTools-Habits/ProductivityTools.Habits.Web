@@ -3,6 +3,6 @@
 // `environment.development.ts` via fileReplacements.
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://habit.productivitytools.top',
-  graphqlUri: 'https://habit.productivitytools.top/graphql',
+  apiBaseUrl: 'https://habit-api.productivitytools.top',
+  graphqlUri: 'https://habit-api.productivitytools.top/graphql',
 };

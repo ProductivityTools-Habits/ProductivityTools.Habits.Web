@@ -15,8 +15,7 @@ export interface ApiEnvironment {
 export const API_ENVIRONMENT_STORAGE_KEY = 'habits.apiEnvironment';
 
 export const API_ENVIRONMENTS: readonly ApiEnvironment[] = Object.freeze([
-  { id: 'prod', name: 'Prod (habit)', apiBaseUrl: 'https://habit.productivitytools.top' },
-  { id: 't460', name: 'T460 (habit-api)', apiBaseUrl: 'https://habit-api.productivitytools.top' },
+  { id: 'prod', name: 'Prod (habit-api)', apiBaseUrl: 'https://habit-api.productivitytools.top' },
   { id: 'm910', name: 'm910 (habit-api-m910-u)', apiBaseUrl: 'https://habit-api-m910-u.productivitytools.top' },
   { id: 'local', name: 'Local (:8080)', apiBaseUrl: 'http://localhost:8080' },
 ]);
