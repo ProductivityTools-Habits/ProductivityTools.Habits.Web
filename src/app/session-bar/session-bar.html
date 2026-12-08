@@ -1,0 +1,73 @@
+@if (authService.isAuthenticated()) {
+<div class="session-bar" [class.alt-env]="isNonDefaultEnvironment">
+
+  <!-- Left: environment + server + session -->
+  <div class="sb-left">
+    <label class="env-select" title="API: {{ apiEnvironment.apiBaseUrl }}">
+      <span>Środowisko:</span>
+      <select (change)="onEnvironmentChange($event)" aria-label="Środowisko API">
+        @for (env of environments; track env.id) {
+        <option [value]="env.id" [selected]="env.id === apiEnvironment.id" [title]="env.apiBaseUrl">{{ env.name }}</option>
+        }
+      </select>
+    </label>
+
+    @if (serverInfo.serverName$ | async; as serverName) {
+    <span class="server-chip" title="Połączony serwer: {{ serverName }} ({{ apiEnvironment.apiBaseUrl }})">{{ serverName }}</span>
+    }
+
+    <span class="sb-sep"></span>
+    <span class="online-dot" [class.offline]="!isOnline()"></span>
+    <span class="sb-text">Session: <strong>{{ authService.currentUser()?.email }}</strong></span>
+    <span class="sb-sep"></span>
+    <span class="sb-text" [class.online]="isOnline()" [class.offline-text]="!isOnline()">
+      {{ isOnline() ? 'Online' : 'OFFLINE' }}
+    </span>
+  </div>
+
+  <!-- Right: last API status + token refresh -->
+  <div class="sb-right">
+    <button type="button" class="status" [class]="'status ' + (apiStatus.current()?.type ?? 'idle')"
+            (click)="historyOpen.set(!historyOpen())" title="Click to view API call history">
+      @switch (apiStatus.current()?.type) {
+        @case ('pending') { <span class="spinner"></span> }
+        @case ('error') { <span class="status-icon">⚠</span> }
+        @case ('success') { <span class="status-icon">✓</span> }
+        @default { <span class="status-icon">●</span> }
+      }
+      <span class="status-text">{{ statusText(apiStatus.current()) }}</span>
+    </button>
+    <span class="sb-sep"></span>
+    <span class="sb-text">Token refreshed: <span class="strong">{{ dateTime(authService.tokenRefreshTime()) }}</span></span>
+    <button type="button" class="icon-btn" [class.spinning]="isRefreshing()" [disabled]="isRefreshing()"
+            (click)="refreshToken()" title="Force token refresh" aria-label="Force token refresh">⟳</button>
+  </div>
+
+  @if (historyOpen()) {
+  <div class="history-popover">
+    <div class="history-head">
+      <span>API call history</span>
+      <span class="history-actions">
+        @if (apiStatus.history().length > 0) {
+        <button type="button" class="icon-btn" (click)="apiStatus.clearHistory()" title="Clear log">🗑</button>
+        }
+        <button type="button" class="icon-btn" (click)="historyOpen.set(false)" title="Close">✕</button>
+      </span>
+    </div>
+    <div class="history-body">
+      @if (apiStatus.history().length === 0) {
+      <div class="history-empty">No activity recorded yet</div>
+      } @else {
+      @for (entry of apiStatus.history(); track entry.id) {
+      <div class="history-row" [class.error]="entry.type === 'error'">
+        <span class="history-time">{{ time(entry.timestamp) }}</span>
+        <span class="history-msg">{{ entry.message }}</span>
+        @if (entry.durationMs != null) { <span class="history-dur">{{ entry.durationMs }}ms</span> }
+      </div>
+      }
+      }
+    </div>
+  </div>
+  }
+</div>
+}

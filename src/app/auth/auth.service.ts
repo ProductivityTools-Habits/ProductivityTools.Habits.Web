@@ -24,6 +24,8 @@ export class AuthService {
   // Signal to track current user
   currentUser = signal<User | null>(null);
   isAuthenticated = signal<boolean>(false);
+  /** When the current Firebase ID token was issued (shown in the session bar). */
+  tokenRefreshTime = signal<Date | null>(null);
 
   // Resolves once Firebase has restored the persisted session (if any),
   // so guards don't redirect to /login before the auth state is known.
@@ -84,11 +86,17 @@ export class AuthService {
   }
 
   // Get Firebase ID token for API authentication
-  async getIdToken(): Promise<string | null> {
+  async getIdToken(forceRefresh = false): Promise<string | null> {
     try {
       const user = this.auth.currentUser;
       if (user) {
-        const token = await getIdToken(user);
+        const before = await user.getIdTokenResult();
+        const token = await getIdToken(user, forceRefresh);
+        const after = await user.getIdTokenResult();
+        // Firebase refreshes silently when the token is close to expiry; surface the time it happened.
+        if (forceRefresh || before.issuedAtTime !== after.issuedAtTime || !this.tokenRefreshTime()) {
+          this.tokenRefreshTime.set(new Date(after.issuedAtTime));
+        }
         return token;
       }
       return null;
@@ -96,6 +104,11 @@ export class AuthService {
       console.error('Error getting ID token:', error);
       return null;
     }
+  }
+
+  /** Forces a new ID token from Firebase (session bar ⟳ button). */
+  async refreshToken(): Promise<void> {
+    await this.getIdToken(true);
   }
 }
 

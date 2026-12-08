@@ -1,4 +1,6 @@
-<header class="topbar" [class.topbar-alt-env]="isNonDefaultEnvironment">
+<app-session-bar />
+
+<header class="topbar">
   <div class="topbar-left">
     <a routerLink="/" class="brand">
       <span class="brand-badge">H</span>
@@ -17,20 +19,6 @@
   @if (authService.isAuthenticated()) {
   <div class="topbar-right">
     <a class="pt-btn pt-btn-contained" routerLink="/habit-edit">+ Add habit</a>
-
-    <label class="env-select" [class.env-select-alt]="isNonDefaultEnvironment"
-           title="API: {{ apiEnvironment.apiBaseUrl }}">
-      <span class="env-label">Środowisko:</span>
-      <select (change)="onEnvironmentChange($event)" aria-label="Środowisko API">
-        @for (env of environments; track env.id) {
-        <option [value]="env.id" [selected]="env.id === apiEnvironment.id" [title]="env.apiBaseUrl">{{ env.name }}</option>
-        }
-      </select>
-    </label>
-
-    @if (serverInfo.serverName$ | async; as serverName) {
-    <span class="server-chip" title="{{ apiHost }} → serwer: {{ serverName }}">{{ apiHost }} → {{ serverName }}</span>
-    }
     <span class="user-email" [title]="authService.currentUser()?.email ?? ''">{{ authService.currentUser()?.email }}</span>
     <button class="pt-btn pt-btn-outlined pt-btn-neutral" (click)="logout()">Logout</button>
   </div>
