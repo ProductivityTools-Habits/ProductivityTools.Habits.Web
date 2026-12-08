@@ -29,10 +29,7 @@ export class App {
 
   onEnvironmentChange(event: Event): void {
     const nextId = (event.target as HTMLSelectElement).value;
-    if (!nextId || nextId === this.apiEnvironment.id) {
-      return;
-    }
-    if (!storeApiEnvironment(nextId)) {
+    if (!nextId || !storeApiEnvironment(nextId)) {
       return;
     }
     // Apollo client and HTTP URLs are created at bootstrap, so a reload is the simplest way to switch.

@@ -21,15 +21,15 @@
     <label class="env-select" [class.env-select-alt]="isNonDefaultEnvironment"
            title="API: {{ apiEnvironment.apiBaseUrl }}">
       <span class="env-label">Środowisko:</span>
-      <select [value]="apiEnvironment.id" (change)="onEnvironmentChange($event)" aria-label="Środowisko API">
+      <select (change)="onEnvironmentChange($event)" aria-label="Środowisko API">
         @for (env of environments; track env.id) {
-        <option [value]="env.id" [title]="env.apiBaseUrl">{{ env.name }}</option>
+        <option [value]="env.id" [selected]="env.id === apiEnvironment.id" [title]="env.apiBaseUrl">{{ env.name }}</option>
         }
       </select>
     </label>
 
     @if (serverInfo.serverName$ | async; as serverName) {
-    <span class="server-chip" title="API server behind {{ apiHost }}">{{ serverName }}</span>
+    <span class="server-chip" title="{{ apiHost }} → serwer: {{ serverName }}">{{ apiHost }} → {{ serverName }}</span>
     }
     <span class="user-email" [title]="authService.currentUser()?.email ?? ''">{{ authService.currentUser()?.email }}</span>
     <button class="pt-btn pt-btn-outlined pt-btn-neutral" (click)="logout()">Logout</button>
